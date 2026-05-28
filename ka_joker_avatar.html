@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K. Athreyan</title>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=UnifrakturMaguntia&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #060606;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+  }
+
+  .scene {
+    position: relative;
+    width: 420px;
+    height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Cracked paint / chaos background blobs */
+  .chaos-bg {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 30% 25%, #1a0a0a 0%, #080408 50%, #020202 100%);
+  }
+
+  /* Diagonal torn stripes — Joker chaos */
+  .chaos-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      -55deg,
+      transparent,
+      transparent 18px,
+      rgba(80,0,0,0.07) 18px,
+      rgba(80,0,0,0.07) 19px
+    );
+  }
+
+  /* Green tint drip from top */
+  .chaos-bg::after {
+    content: '';
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 180px;
+    background: radial-gradient(ellipse at top, rgba(0,120,0,0.18) 0%, transparent 80%);
+    filter: blur(18px);
+  }
+
+  /* Outer jagged border ring */
+  .outer-ring {
+    position: absolute;
+    width: 402px;
+    height: 402px;
+    border-radius: 50%;
+    background: 
+      linear-gradient(#060606, #060606) padding-box,
+      conic-gradient(
+        from 0deg,
+        #3d0000, #006600, #3d0000, #8b0000,
+        #006600, #3d0000, #006600, #3d0000
+      ) border-box;
+    border: 2px solid transparent;
+    animation: flickerRing 6s ease-in-out infinite;
+  }
+
+  @keyframes flickerRing {
+    0%,100% { opacity: 1; }
+    45% { opacity: 0.85; }
+    47% { opacity: 0.4; }
+    49% { opacity: 0.9; }
+    80% { opacity: 1; }
+    82% { opacity: 0.6; }
+    84% { opacity: 1; }
+  }
+
+  /* Playing card suit symbols orbiting */
+  .suits {
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    animation: spinSuits 30s linear infinite;
+  }
+
+  @keyframes spinSuits {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  .suit {
+    position: absolute;
+    font-size: 18px;
+    color: rgba(180,0,0,0.35);
+    transform-origin: 190px 190px;
+    counter-reset: unset;
+    animation: counterSpin 30s linear infinite;
+  }
+
+  .suit.green { color: rgba(0,100,0,0.35); }
+
+  @keyframes counterSpin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(-360deg); }
+  }
+
+  /* Main face */
+  .face {
+    position: relative;
+    z-index: 10;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  /* Smile crack painted across bottom */
+  .smile-crack {
+    position: absolute;
+    bottom: 62px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 2px;
+    background: rgba(180,0,0,0.5);
+    border-radius: 50%;
+    filter: blur(0.5px);
+    box-shadow: 0 0 8px rgba(180,0,0,0.4);
+    z-index: 20;
+  }
+
+  .smile-crack::before {
+    content: '';
+    position: absolute;
+    top: -14px; left: -2px;
+    width: 14px; height: 16px;
+    border-bottom: 2px solid rgba(180,0,0,0.4);
+    border-left: 2px solid rgba(180,0,0,0.4);
+    border-radius: 0 0 0 50%;
+  }
+
+  .smile-crack::after {
+    content: '';
+    position: absolute;
+    top: -14px; right: -2px;
+    width: 14px; height: 16px;
+    border-bottom: 2px solid rgba(180,0,0,0.4);
+    border-right: 2px solid rgba(180,0,0,0.4);
+    border-radius: 0 0 50% 0;
+  }
+
+  /* Green hair wisps at top */
+  .hair {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    display: flex;
+    gap: 6px;
+    align-items: flex-end;
+  }
+
+  .wisp {
+    border-radius: 50% 50% 0 0;
+    background: linear-gradient(180deg, rgba(0,160,30,0.5), transparent);
+    filter: blur(1px);
+  }
+
+  .wisp:nth-child(1) { width: 6px; height: 28px; transform: rotate(-18deg); }
+  .wisp:nth-child(2) { width: 8px; height: 38px; transform: rotate(-8deg); }
+  .wisp:nth-child(3) { width: 7px; height: 48px; transform: rotate(0deg); }
+  .wisp:nth-child(4) { width: 8px; height: 38px; transform: rotate(8deg); }
+  .wisp:nth-child(5) { width: 6px; height: 28px; transform: rotate(18deg); }
+
+  /* The content: name only */
+  .content {
+    position: relative;
+    z-index: 15;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  /* Why so serious? */
+  .tagline {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 11px;
+    color: rgba(180,0,0,0.55);
+    letter-spacing: 2px;
+    text-align: center;
+    transform: rotate(-2deg);
+  }
+
+  /* Joker card symbol */
+  .joker-symbol {
+    font-size: 52px;
+    line-height: 1;
+    filter: drop-shadow(0 0 18px rgba(0,140,0,0.25)) drop-shadow(0 0 40px rgba(180,0,0,0.12));
+    animation: symbolPulse 4s ease-in-out infinite;
+  }
+
+  @keyframes symbolPulse {
+    0%,100% { filter: drop-shadow(0 0 12px rgba(0,140,0,0.2)) drop-shadow(0 0 30px rgba(180,0,0,0.1)); }
+    50%      { filter: drop-shadow(0 0 24px rgba(0,200,0,0.35)) drop-shadow(0 0 50px rgba(220,0,0,0.2)); }
+  }
+
+  /* Name — subtle, refined */
+  .name-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .thin-rule {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .thin-rule .seg {
+    width: 28px;
+    height: 1px;
+    background: rgba(100,100,100,0.4);
+  }
+
+  .thin-rule .dot {
+    width: 3px; height: 3px;
+    background: rgba(100,80,80,0.6);
+    transform: rotate(45deg);
+  }
+
+  .name {
+    font-family: 'Cinzel', serif;
+    font-weight: 400;
+    font-size: 13px;
+    letter-spacing: 5px;
+    color: rgba(180,160,160,0.6);
+    text-transform: uppercase;
+    padding-left: 5px;
+  }
+
+  /* paint drip effect at bottom of circle */
+  .drip-container {
+    position: absolute;
+    bottom: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+    z-index: 8;
+  }
+
+  .drip {
+    width: 3px;
+    border-radius: 0 0 4px 4px;
+    background: linear-gradient(180deg, rgba(120,0,0,0.4), transparent);
+    animation: dripFall 5s ease-in-out infinite;
+  }
+
+  .drip:nth-child(1) { height: 22px; animation-delay: 0s; }
+  .drip:nth-child(2) { height: 36px; animation-delay: 1.2s; }
+  .drip:nth-child(3) { height: 18px; animation-delay: 0.6s; }
+  .drip:nth-child(4) { height: 28px; animation-delay: 2s; }
+
+  @keyframes dripFall {
+    0%,100% { opacity: 0.4; transform: scaleY(1); }
+    50%      { opacity: 0.7; transform: scaleY(1.1); }
+  }
+
+  .save-hint {
+    margin-top: 24px;
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #1e1e1e;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+
+<div class="scene">
+  <div class="outer-ring"></div>
+
+  <!-- Orbiting card suits -->
+  <div class="suits">
+    <!-- ♠ top -->
+    <span class="suit" style="position:absolute;top:8px;left:195px;">♠</span>
+    <!-- ♥ right -->
+    <span class="suit green" style="position:absolute;top:195px;right:5px;">♣</span>
+    <!-- ♦ bottom -->
+    <span class="suit" style="position:absolute;bottom:8px;left:190px;">♦</span>
+    <!-- ♣ left -->
+    <span class="suit green" style="position:absolute;top:190px;left:5px;">♣</span>
+    <!-- diagonals -->
+    <span class="suit" style="position:absolute;top:48px;left:48px;font-size:13px;">♥</span>
+    <span class="suit" style="position:absolute;top:48px;right:48px;font-size:13px;">♠</span>
+    <span class="suit green" style="position:absolute;bottom:48px;left:48px;font-size:13px;">♣</span>
+    <span class="suit" style="position:absolute;bottom:48px;right:48px;font-size:13px;">♦</span>
+  </div>
+
+  <div class="chaos-bg"></div>
+
+  <div class="face">
+    <!-- Green hair wisps -->
+    <div class="hair">
+      <div class="wisp"></div>
+      <div class="wisp"></div>
+      <div class="wisp"></div>
+      <div class="wisp"></div>
+      <div class="wisp"></div>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+      <div class="tagline">Why so serious?</div>
+
+      <!-- Joker card glyph — jester hat unicode -->
+      <div class="joker-symbol">🃏</div>
+
+      <div class="name-block">
+        <div class="thin-rule">
+          <div class="seg"></div>
+          <div class="dot"></div>
+          <div class="seg"></div>
+        </div>
+        <div class="name">K. Athreyan</div>
+        <div class="thin-rule">
+          <div class="seg"></div>
+          <div class="dot"></div>
+          <div class="seg"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Smile crack -->
+    <div class="smile-crack"></div>
+
+    <!-- Blood drips -->
+    <div class="drip-container">
+      <div class="drip"></div>
+      <div class="drip"></div>
+      <div class="drip"></div>
+      <div class="drip"></div>
+    </div>
+  </div>
+</div>
+
+<div class="save-hint">Right-click to save</div>
+
+</body>
+</html>
